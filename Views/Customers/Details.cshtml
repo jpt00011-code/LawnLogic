@@ -1,0 +1,36 @@
+@model Customer
+@{ ViewData["Title"] = "Customer Details"; }
+<h1>Customer Details</h1>
+<h4>@Model.Name</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@(Model.Email ?? "Not provided")</dd>
+    <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@(Model.Phone ?? "Not provided")</dd>
+    <dt class="col-sm-3">Street Address</dt><dd class="col-sm-9">@(Model.StreetAddress ?? "Not provided")</dd>
+    <dt class="col-sm-3">City / State</dt><dd class="col-sm-9">@Model.City, @Model.State</dd>
+    <dt class="col-sm-3">Notes</dt><dd class="col-sm-9">@(Model.Notes ?? "None")</dd>
+</dl>
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-controller="Jobs" asp-action="Create" asp-route-customerId="@Model.Id" class="btn btn-primary">New Job</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>
+@if (Model.Latitude.HasValue && Model.Longitude.HasValue)
+{
+    <p><a asp-controller="Weather" asp-action="Index" asp-route-latitude="@Model.Latitude" asp-route-longitude="@Model.Longitude" asp-route-location="@($"{Model.City}, {Model.State}")">Check NOAA Forecast for this Customer</a></p>
+}
+else
+{
+    <p class="helper-text">Add latitude and longitude to this customer to enable a local NOAA forecast.</p>
+}
+<h3 class="mt-4">Customer Jobs</h3>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Date</th><th>Service</th><th>Status</th><th>Price</th></tr></thead>
+    <tbody>
+    @foreach (var job in Model.Jobs.OrderByDescending(x => x.ScheduledDate))
+    {
+        <tr><td>@job.ScheduledDate.ToShortDateString()</td><td><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id">@job.ServiceType</a></td><td>@job.Status</td><td>@job.EstimatedPrice.ToString("C")</td></tr>
+    }
+    @if (!Model.Jobs.Any()) { <tr><td colspan="4" class="text-muted text-center">No jobs for this customer yet.</td></tr> }
+    </tbody>
+</table>

@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build LawnLogic",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "${workspaceFolder}/LawnLogic.csproj"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Run LawnLogic",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run", "--project", "${workspaceFolder}/LawnLogic.csproj", "--launch-profile", "LawnLogic"],
+      "isBackground": false,
+      "problemMatcher": []
+    }
+  ]
+}

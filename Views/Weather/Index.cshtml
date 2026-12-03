@@ -1,0 +1,85 @@
+@model WeatherReport
+@{ ViewData["Title"] = "Weather Recommendations"; }
+
+<div class="text-center mt-4">
+    <h1>Weather-Based Landscaping Recommendations</h1>
+    <p class="lead">Plan outdoor jobs and discover potential landscaping services using NOAA weather data.</p>
+</div>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm p-4">
+            <form asp-controller="Weather" asp-action="Index" method="get">
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location Name</label>
+                    <input class="form-control" id="location" name="location" value="@Model.LocationName" required />
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="latitude" class="form-label">Latitude</label>
+                        <input class="form-control" type="number" step="any" min="-90" max="90" id="latitude" name="latitude" value="@Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="longitude" class="form-label">Longitude</label>
+                        <input class="form-control" type="number" step="any" min="-180" max="180" id="longitude" name="longitude" value="@Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" required />
+                    </div>
+                </div>
+                <p class="helper-text">Example: Okeechobee, FL: 27.2439, -80.8298. NOAA forecasts use coordinates.</p>
+                <button type="submit" class="btn btn-primary w-100">Get Landscaping Recommendations</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="weather-results">
+    @if (!Model.IsAvailable)
+    {
+        <div class="alert alert-warning"><strong>Forecast unavailable.</strong> @Model.Error</div>
+        <p class="text-muted">Weather is retrieved live from NOAA. Sample values are not substituted if a request fails.</p>
+    }
+    else
+    {
+        <h2>NOAA Forecast for @Model.LocationName</h2>
+        <p class="helper-text">Retrieved @Model.RetrievedAt.ToString("MMM d, yyyy h:mm tt") from NOAA/National Weather Service.</p>
+        @if (Model.Alerts.Any())
+        {
+            <div class="alert alert-warning">
+                <strong>Active Weather Alerts</strong>
+                <ul class="mb-0">
+                    @foreach (var alert in Model.Alerts)
+                    {
+                        <li><strong>@alert.Event</strong> (@alert.Severity): @alert.Headline</li>
+                    }
+                </ul>
+            </div>
+        }
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead><tr><th>Period</th><th>Temperature</th><th>Conditions</th><th>Rain Chance</th><th>Wind</th><th>Job Recommendation</th></tr></thead>
+                <tbody>
+                    @foreach (var period in Model.Periods)
+                    {
+                        <tr>
+                            <td>@period.Name</td>
+                            <td>@(period.TemperatureF.HasValue ? $"{period.TemperatureF}°F" : "N/A")</td>
+                            <td>@period.ShortForecast</td>
+                            <td>@(period.RainChance.HasValue ? $"{period.RainChance}%" : "N/A")</td>
+                            <td>@period.Wind</td>
+                            <td><strong>@period.Risk:</strong> @period.SchedulingAdvice</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <h3 class="mt-4">Recommended Services &amp; Business Opportunities</h3>
+        <ul>
+            @foreach (var item in Model.ServiceOpportunities)
+            {
+                <li>@item</li>
+            }
+        </ul>
+        <p><a class="btn btn-primary" asp-controller="Jobs" asp-action="Create">Schedule New Job</a></p>
+    }
+</div>
+<hr />
+<p class="helper-text">Recommendations are simple LawnLogic rules based on NOAA data—not official NOAA work-safety ratings. Check alerts and local conditions before scheduling work.</p>

@@ -1,0 +1,16 @@
+/* A minimal, white Bootstrap style to match the BooksMVC classroom example. */
+html { font-size: 14px; position: relative; min-height: 100%; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+body { margin-bottom: 65px; background: white; color: #212529; }
+.footer { position: absolute; bottom: 0; width: 100%; white-space: normal; line-height: 60px; font-size: 14px; }
+.navbar-brand { font-size: 1.25rem; }
+.container > main { padding-top: 12px; }
+.table th, .table td { vertical-align: middle; }
+.table-responsive { margin-top: 14px; }
+.form-card { max-width: 860px; margin: 20px auto; }
+.weather-results { margin-top: 26px; }
+.helper-text { color: #6c757d; font-size: .925rem; }
+@media (max-width: 575px) {
+  .footer { position: static; line-height: 1.6; padding: 15px 0; }
+  body { margin-bottom: 0; }
+}

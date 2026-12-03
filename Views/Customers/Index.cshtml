@@ -1,0 +1,42 @@
+@model IEnumerable<Customer>
+@{ ViewData["Title"] = "Customers"; }
+<h1>Customers</h1>
+<p><a asp-action="Create" class="btn btn-primary">Create New Customer</a></p>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr><th>Customer Name</th><th>Email</th><th>Phone</th><th>City</th><th>State</th><th>Jobs</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@customer.Id">@customer.Name</a></td>
+                <td>@customer.Email</td>
+                <td>@customer.Phone</td>
+                <td>@customer.City</td>
+                <td>@customer.State</td>
+                <td>@customer.Jobs.Count</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@customer.Id">View Details</a> |
+                    <a asp-action="Edit" asp-route-id="@customer.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@customer.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" class="text-center text-muted">No customers found.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<h5 class="mt-4">Search Customers</h5>
+<form asp-action="Index" method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-md-6">
+        <label for="q" class="form-label">Keyword (name, email, phone, or city)</label>
+        <input class="form-control" type="text" name="q" id="q" value="@ViewData["Search"]" placeholder="Search customers..." />
+    </div>
+    <div class="col-md-auto"><button type="submit" class="btn btn-primary">Search</button></div>
+    <div class="col-md-auto"><a asp-action="Index" class="btn btn-secondary">Clear</a></div>
+</form>

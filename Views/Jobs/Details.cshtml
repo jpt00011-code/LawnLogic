@@ -1,0 +1,25 @@
+@model LandscapingJob
+@{ ViewData["Title"] = "Job Details"; }
+<h1>Job Details</h1>
+<h4>@Model.ServiceType</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Customer</dt><dd class="col-sm-9"><a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.CustomerId">@Model.Customer?.Name</a></dd>
+    <dt class="col-sm-3">Location</dt><dd class="col-sm-9">@Model.Customer?.City, @Model.Customer?.State</dd>
+    <dt class="col-sm-3">Scheduled Date</dt><dd class="col-sm-9">@Model.ScheduledDate.ToShortDateString()</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Estimated Price</dt><dd class="col-sm-9">@Model.EstimatedPrice.ToString("C")</dd>
+    <dt class="col-sm-3">Notes</dt><dd class="col-sm-9">@(Model.Notes ?? "None")</dd>
+</dl>
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>
+@if (Model.Customer?.Latitude.HasValue == true && Model.Customer?.Longitude.HasValue == true)
+{
+    <p><a asp-controller="Weather" asp-action="Index" asp-route-latitude="@Model.Customer.Latitude" asp-route-longitude="@Model.Customer.Longitude" asp-route-location="@($"{Model.Customer.City}, {Model.Customer.State}")">Check NOAA Forecast for this Job</a></p>
+}
+else
+{
+    <p class="helper-text">Add location coordinates to the customer record for weather information.</p>
+}

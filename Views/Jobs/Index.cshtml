@@ -1,0 +1,49 @@
+@model IEnumerable<LandscapingJob>
+@{ ViewData["Title"] = "Jobs"; }
+<h1>Landscaping Jobs</h1>
+<p><a asp-action="Create" class="btn btn-primary">Create New Job</a></p>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead><tr><th>Service</th><th>Customer</th><th>Scheduled Date</th><th>Status</th><th>Estimated Price</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var job in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@job.Id">@job.ServiceType</a></td>
+                <td>@job.Customer?.Name</td>
+                <td>@job.ScheduledDate.ToShortDateString()</td>
+                <td>@job.Status</td>
+                <td>@job.EstimatedPrice.ToString("C")</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@job.Id">View Details</a> |
+                    <a asp-action="Edit" asp-route-id="@job.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@job.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="6" class="text-center text-muted">No jobs found.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<h5 class="mt-4">Search Jobs</h5>
+<form asp-action="Index" method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-md-5">
+        <label for="q" class="form-label">Keyword (service, customer, or city)</label>
+        <input class="form-control" type="text" name="q" id="q" value="@ViewData["Search"]" placeholder="Search jobs..." />
+    </div>
+    <div class="col-md-3">
+        <label for="status" class="form-label">Status</label>
+        <select class="form-select" name="status" id="status">
+            <option value="">All statuses</option>
+            @foreach (var status in new[] { "Scheduled", "In progress", "Completed", "Cancelled" })
+            {
+                <option value="@status" selected="@(ViewData["Status"]?.ToString() == status)">@status</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-auto"><button class="btn btn-primary" type="submit">Search</button></div>
+    <div class="col-md-auto"><a asp-action="Index" class="btn btn-secondary">Clear</a></div>
+</form>

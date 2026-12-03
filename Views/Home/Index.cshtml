@@ -1,0 +1,45 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Home"; }
+
+<div class="text-center my-4">
+    <h1 class="display-4">Welcome to LawnLogic</h1>
+    <p class="lead">A simple landscaping management application with NOAA weather recommendations.</p>
+</div>
+
+<h3>Business Overview</h3>
+<table class="table table-bordered table-striped mb-4">
+    <tbody>
+        <tr><th scope="row">Total Customers</th><td>@Model.CustomerCount</td></tr>
+        <tr><th scope="row">Upcoming Jobs</th><td>@Model.UpcomingCount</td></tr>
+        <tr><th scope="row">Completed Jobs</th><td>@Model.CompletedCount</td></tr>
+        <tr><th scope="row">Estimated Job Pipeline</th><td>@Model.PipelineValue.ToString("C")</td></tr>
+    </tbody>
+</table>
+<p>
+    <a class="btn btn-primary" asp-controller="Customers" asp-action="Index">View Customers</a>
+    <a class="btn btn-primary" asp-controller="Jobs" asp-action="Index">View Jobs</a>
+    <a class="btn btn-outline-primary" asp-controller="Weather" asp-action="Index">Weather Recommendations</a>
+</p>
+
+<h3 class="mt-4">Upcoming Jobs</h3>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Estimated Price</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var job in Model.UpcomingJobs)
+        {
+            <tr>
+                <td>@job.ScheduledDate.ToShortDateString()</td>
+                <td>@job.Customer?.Name</td>
+                <td>@job.ServiceType</td>
+                <td>@job.EstimatedPrice.ToString("C")</td>
+                <td><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id">View Details</a></td>
+            </tr>
+        }
+        @if (!Model.UpcomingJobs.Any())
+        {
+            <tr><td colspan="5" class="text-muted text-center">No upcoming jobs. <a asp-controller="Jobs" asp-action="Create">Add a new job</a>.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

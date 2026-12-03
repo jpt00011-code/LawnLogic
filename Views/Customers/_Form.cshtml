@@ -1,0 +1,41 @@
+@model Customer
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+<div class="row mb-3">
+    <label asp-for="Name" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="Email" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="Phone" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="StreetAddress" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="StreetAddress" class="form-control" /></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="City" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="City" class="form-control" /><span asp-validation-for="City" class="text-danger"></span></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="State" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="State" class="form-control" maxlength="2" /><span asp-validation-for="State" class="text-danger"></span></div>
+</div>
+<hr />
+<h5>NOAA Weather Location (optional)</h5>
+<p class="helper-text">Enter both coordinates to check forecasts for this property. Example: 27.2439 and -80.8298 for Okeechobee, FL.</p>
+<div class="row mb-3">
+    <label asp-for="Latitude" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="Latitude" type="number" step="any" class="form-control" /><span asp-validation-for="Latitude" class="text-danger"></span></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="Longitude" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><input asp-for="Longitude" type="number" step="any" class="form-control" /><span asp-validation-for="Longitude" class="text-danger"></span></div>
+</div>
+<div class="row mb-3">
+    <label asp-for="Notes" class="col-md-3 col-form-label"></label>
+    <div class="col-md-9"><textarea asp-for="Notes" rows="3" class="form-control"></textarea></div>
+</div>

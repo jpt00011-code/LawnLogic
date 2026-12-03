@@ -1,0 +1,15 @@
+@model Customer
+@{ ViewData["Title"] = "Add New Customer"; }
+<div class="card shadow-sm form-card">
+    <div class="card-body p-4">
+        <h1 class="mb-4">Add New Customer</h1>
+        <form asp-action="Create" method="post">
+            
+            <partial name="_Form" model="Model" />
+            <div class="mt-4">
+                <button type="submit" class="btn btn-outline-success">Save</button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>

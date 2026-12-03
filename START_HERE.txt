@@ -1,0 +1,45 @@
+LAWNLOGIC — SIMPLE WHITE VERSION
+================================
+This version was restyled to closely match the BooksMVC_MIST450sec01 class project:
+- White background and basic Bootstrap navbar at the top
+- Blue action buttons
+- Bordered, striped tables and a basic search form
+- Simple customer and job forms, details, and delete confirmations
+- A weather recommendation page modeled on the book recommendations page
+
+FUNCTIONALITY IS RETAINED
+Customers: Create, Read, Update, Delete, Search
+Jobs: Create, Read, Update, Delete, Search and filter by status
+NOAA/NWS: live forecast, rain chance, wind, temperature, alerts and service suggestions
+Database: Entity Framework Core with SQLite (saved locally)
+
+RUN IN VISUAL STUDIO CODE (or Developer PowerShell)
+1. Extract the ZIP file.
+2. In VS Code, open the inner LawnLogic folder containing LawnLogic.csproj.
+3. Open a terminal in THAT folder.
+4. Run:
+     dotnet restore
+     dotnet run --launch-profile LawnLogic
+5. Wait until you see "Now listening on: http://localhost:5190".
+6. Go to http://localhost:5190 in your browser.
+7. Keep the terminal open while using the site. Ctrl+C stops it.
+
+IF YOU SEE "THIS SITE CAN'T BE REACHED"
+- Check the terminal first: the ASP.NET app must still be running.
+- Use the URL printed after "Now listening on:" (it may be a different port).
+- If a build error is shown, copy its exact text.
+
+IF YOU ARE USING VISUAL STUDIO (not VS Code)
+- Open LawnLogic.csproj from the inner LawnLogic folder.
+- Choose the LawnLogic launch profile and use Ctrl+F5 / Start Without Debugging.
+- Use the URL reported by Visual Studio or the Output/terminal window.
+
+IMPORTANT ABOUT EXISTING DATA
+This ZIP is source code only (no existing customer database). If you are updating
+an existing LawnLogic folder, keep its App_Data/lawnlogic.db file. That SQLite
+database holds any customer and job records you previously entered.
+
+The .NET 10 SDK and an internet connection for NOAA forecasts are required.
+The included Word report is the same assignment report from the original package.
+The project was inspected but could not be compiled in this workspace; test it
+on your computer and send any error text for troubleshooting.
