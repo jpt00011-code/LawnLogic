@@ -1,6 +1,6 @@
 # LawnLogic — NOAA-powered landscaping management
 
-LawnLogic is a **C# / ASP.NET Core MVC** application modeled on the organization of the supplied BooksMVC class example. It replaces book records with landscaping customers and jobs, and adapts the book/weather recommendation concept to weather-aware field scheduling and service opportunities.
+LawnLogic is a **C# / ASP.NET Core MVC** LawnLogic is a landscaping business management application built using C# and ASP.NET Core MVC. The application allows users to add, view, edit, delete, and search customer information and landscaping jobs. It also integrates real-time NOAA National Weather Service data to display weather forecasts, temperatures, rain chances, and weather alerts.
 
 ## Requirements
 
